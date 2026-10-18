@@ -325,7 +325,9 @@ svg.ico{width:1.5rem;height:1.5rem;flex-shrink:0;fill:none;stroke:currentColor;s
 .foto figcaption{font-family:var(--f-script);font-size:1.6rem;line-height:1.2;color:var(--tinta-2);text-align:center;margin-top:.55rem}
 .foto-principal{grid-column:1 / -1;justify-self:center;width:min(100%,21rem)}
 .foto-principal .lamina{border-radius:999px 999px 2px 2px;padding:.85rem;background:var(--talavera) 0 0/28px 28px,var(--papel-claro)}
-.foto-principal img{aspect-ratio:4/5;border-radius:999px 999px 0 0;object-position:50% 40%}
+/* el arco se recorta en .arco con clip-path (no border-radius+filter en el <img>: Safari lo dibuja cuadrado o parpadea) */
+.foto-principal .arco{display:block;clip-path:inset(0 round 999px 999px 0 0)}
+.foto-principal img{aspect-ratio:4/5;object-position:50% 40%;transform-origin:50% 35%}
 .foto-b{margin-top:var(--s5)}
 @media (min-width:48rem){
   .galeria{grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:var(--s3)}
@@ -513,8 +515,69 @@ footer .filete svg{color:var(--oro-claro)}
    ===================================================================== */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out) calc(var(--i,0) * 90ms),transform .9s var(--ease-out) calc(var(--i,0) * 90ms)}
 .js .rv.visible{opacity:1;transform:none}
-.js .rv-foto{opacity:0;clip-path:inset(10% 8% 10% 8%);transition:opacity 1s var(--ease-out) calc(var(--i,0) * 120ms),clip-path 1.3s var(--ease-io) calc(var(--i,0) * 120ms)}
-.js .rv-foto.visible{opacity:1;clip-path:inset(-10% -10% -10% -10%)}
+/* fotos: entran como láminas que se asientan sobre la mesa (sin clip-path animado) */
+.js .rv-foto{opacity:0;transform:translateY(28px) scale(.94) rotate(var(--giro,0deg));transition:opacity 1s var(--ease-out) calc(var(--i,0) * 140ms),transform 1.2s cubic-bezier(.34,1.4,.64,1) calc(var(--i,0) * 140ms)}
+.js .rv-foto.visible{opacity:1;transform:none}
+.foto-a{--giro:-6deg}.foto-b{--giro:6deg}
+
+/* =====================================================================
+   CAPA DE LUJO · bordes que se dibujan, festones, brillo y movimiento
+   Todo usa transform/opacity; se apaga con movimiento reducido.
+   ===================================================================== */
+/* barra de avance de lectura */
+.avance{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--terracota),var(--oro-claro),var(--terracota));pointer-events:none}
+
+/* nombres: se "escriben" con tinta de izquierda a derecha */
+.js .nombres .n.p-in{filter:none;transform:none;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) var(--d,0s),opacity .4s ease var(--d,0s)}
+.js.abierta .nombres .n.p-in{clip-path:inset(-20% -5% -20% 0)}
+/* destello dorado que cruza los nombres una vez escritos */
+.nombres .n{padding:.14em .22em;margin-block:-.14em;background:linear-gradient(100deg,var(--tinta) 0 42%,#B88A3E 48%,#F1D9A6 50%,#B88A3E 52%,var(--tinta) 58% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.js.abierta .nombres .n{animation:destello 2.2s ease-in-out calc(var(--d,0s) + 1.8s) 1 both}
+/* 100%→0% mantiene el fondo cubriendo todo el texto; el brillo cruza de izquierda a derecha */
+@keyframes destello{from{background-position:100% 0}to{background-position:0 0}}
+
+/* pétalos de bugambilia en la portada */
+.petalos{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.petalo{position:absolute;top:-5%;left:var(--x);width:var(--s);height:calc(var(--s) * 1.25);background:var(--c);border-radius:70% 0 70% 0;opacity:.55;animation:caer var(--t) linear var(--r) infinite}
+.petalos.pausa .petalo{animation-play-state:paused}
+@keyframes caer{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--dx),55vh,0) rotate(200deg)}100%{transform:translate3d(0,110vh,0) rotate(400deg);opacity:0}}
+
+/* festón (borde de papel picado) arriba y abajo de las bandas de color */
+#frase,#cuenta{position:relative}
+#frase::before,#frase::after,#cuenta::before,#cuenta::after{content:'';position:absolute;left:0;right:0;height:12px;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 100%,var(--banda) 7px,transparent 7.5px) 0 0/18px 12px repeat-x}
+#frase{--banda:var(--frase)}#cuenta{--banda:var(--noche)}
+#frase::before,#cuenta::before{top:-11px}
+#frase::after,#cuenta::after{bottom:-11px;transform:scaleY(-1)}
+
+/* marcos: el filete interior se dibuja al aparecer la tarjeta */
+.js .marco.rv::before{transform:scale(.9);opacity:0;transition:transform 1.1s var(--ease-out) .35s,opacity .8s ease .35s}
+.js .marco.rv.visible::before{transform:none;opacity:1}
+
+/* íconos del programa: brincan al llegar */
+.js .evento .evento-ico{transform:scale(.4) rotate(-25deg);transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0) * 90ms + .2s)}
+.js .evento.visible .evento-ico{transform:none}
+
+/* botón principal: reflejo de luz al pasar o enfocar */
+.btn-primario{overflow:hidden;isolation:isolate}
+.btn-primario::before{content:'';position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,240,210,.35) 50%,transparent 65%) -120% 0/250% 100% no-repeat;transition:background-position .9s var(--ease-out)}
+.btn-primario:hover::before,.btn-primario:focus-visible::before{background-position:120% 0}
+
+/* foto principal: zoom lento tipo película mientras está a la vista */
+.foto-principal.visible img{animation:pelicula 16s ease-in-out infinite alternate}
+@keyframes pelicula{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+/* inclinación 3D de las fotos con el mouse (solo escritorio) */
+@media (hover:hover) and (pointer:fine){
+  .galeria{perspective:1000px}
+  .foto .lamina{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .foto:hover .lamina{box-shadow:0 30px 50px -24px rgba(59,36,22,.6)}
+}
+
+/* sello: brillo de cera que respira mientras espera el toque */
+.sello svg{animation:cera 3.2s ease-in-out infinite}
+@keyframes cera{0%,100%{filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)) drop-shadow(0 0 14px rgba(212,181,122,.55))}}
+.sobre{animation:flotar 6s ease-in-out infinite}
+@keyframes flotar{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .js .filete::before,.js .filete::after{transform:scaleX(0);transition:transform 1.1s var(--ease-io) .2s}
 .js .filete::before{transform-origin:right}
 .js .filete::after{transform-origin:left}
@@ -531,6 +594,7 @@ footer .filete svg{color:var(--oro-claro)}
 </style>
 </head>
 <body>
+<div class="avance" aria-hidden="true"></div>
 
 <!-- ============ SÍMBOLOS SVG ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -725,6 +789,7 @@ footer .filete svg{color:var(--oro-claro)}
     <span class="esq br"><svg viewBox="0 0 64 64"><use href="#esquina"/></svg></span>
   </div>
   <div class="medallon-fondo" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#medallon"/></svg></div>
+  <div class="petalos" aria-hidden="true"></div>
 
   <div class="portada-contenido">
     <svg class="tenango p-in" style="--d:.15s" viewBox="-8 0 176 62" aria-hidden="true"><use href="#tenango" x="-8" y="0" width="176" height="62"/></svg>
@@ -819,7 +884,7 @@ footer .filete svg{color:var(--oro-claro)}
 
     <div class="galeria" data-escalonar>
       <figure class="foto foto-principal rv-foto">
-        <div class="lamina"><img src="foto2.jpeg" width="1200" height="1600" loading="lazy" decoding="async" alt="Lizbeth besa a Adrián en la mejilla mientras muestra su anillo de compromiso y sostiene un ramo de rosas rojas"/></div>
+        <div class="lamina"><span class="arco"><img src="foto2.jpeg" width="1200" height="1600" loading="lazy" decoding="async" alt="Lizbeth besa a Adrián en la mejilla mientras muestra su anillo de compromiso y sostiene un ramo de rosas rojas"/></span></div>
         <figcaption>Juntos</figcaption>
       </figure>
       <figure class="foto foto-a rv-foto">
@@ -1282,6 +1347,37 @@ $$('.carrusel').forEach(c=>{
   setInterval(()=>{if(corriendo&&!espera&&!document.hidden)ir((actual()+1)%slides.length)},4500);
   marcar();pintar();
 });
+
+/* ---------- capa de lujo: avance de lectura, parallax decorativo, pétalos e inclinación ---------- */
+if(!quieto){
+  // pétalos de bugambilia solo en la portada (8, se pausan fuera de pantalla)
+  const cajaPetalos=$('.petalos'),colores=['#C46A3E','#9A4322','#D98C7A','#BFA06A'];
+  for(let i=0;i<8;i++){
+    const p=document.createElement('span');p.className='petalo';
+    p.style.cssText=`--x:${5+i*12+Math.random()*6}%;--s:${8+Math.random()*7}px;--t:${11+Math.random()*7}s;--r:-${Math.random()*14}s;--dx:${Math.random()*80-40}px;--c:${colores[i%4]}`;
+    cajaPetalos.append(p);
+  }
+  new IntersectionObserver(([e])=>cajaPetalos.classList.toggle('pausa',!e.isIntersecting)).observe(cajaPetalos);
+
+  // una sola lectura de scroll por cuadro: barra de avance + medallones (parallax 5-15 %, solo decoración)
+  const barra=$('.avance'),medallones=$$('.medallon-fondo');let pendiente=false;
+  const pintarScroll=()=>{
+    pendiente=false;
+    const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    barra.style.transform=`scaleX(${max>0?y/max:0})`;
+    medallones.forEach(m=>{const r=m.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      const k=(innerHeight/2-(r.top+r.height/2))/innerHeight;m.style.transform=`translateY(${k*-40}px) rotate(${k*25}deg)`});
+  };
+  addEventListener('scroll',()=>{if(!pendiente){pendiente=true;requestAnimationFrame(pintarScroll)}},{passive:true});
+  pintarScroll();
+
+  // inclinación 3D de las fotos con el mouse (solo dispositivos con hover fino)
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)$$('.foto').forEach(f=>{
+    const l=f.querySelector('.lamina');
+    f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();l.style.setProperty('--ry',`${((e.clientX-r.left)/r.width-.5)*10}deg`);l.style.setProperty('--rx',`${((e.clientY-r.top)/r.height-.5)*-10}deg`)});
+    f.addEventListener('pointerleave',()=>{l.style.setProperty('--rx','0deg');l.style.setProperty('--ry','0deg')});
+  });
+}
 
 /* ---------- papel picado: banderas colgadas de una cuerda con caída ---------- */
 function colgarPicado(){
