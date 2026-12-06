@@ -12,9 +12,9 @@
 <meta property="og:title" content="Adrián &amp; Lizbeth · Nuestra boda"/>
 <meta property="og:description" content="26 de diciembre de 2026 · Apipilulco, Guerrero. Con todo el amor los invitamos."/>
 <meta property="og:url" content="https://saeserch82.github.io/LyA/"/>
-<meta property="og:image" content="https://saeserch82.github.io/LyA/foto2.jpeg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="1600"/>
+<meta property="og:image" content="https://saeserch82.github.io/LyA/sesion2.jpg"/>
+<meta property="og:image:width" content="828"/>
+<meta property="og:image:height" content="1177"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,7 +303,7 @@ svg.ico{width:1.5rem;height:1.5rem;flex-shrink:0;fill:none;stroke:currentColor;s
 /* carrusel: scroll-snap nativo; el JS solo avanza solo, pinta los puntos y la pausa */
 .carrusel-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .carrusel-pista::-webkit-scrollbar{display:none}
-.carrusel-pista>*{flex:0 0 100%;scroll-snap-align:center;min-width:0;position:relative}/* relative: el .sr-only no escapa del scroll y ensancha la página */
+.carrusel-pista>*{flex:0 0 100%;scroll-snap-align:center;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center}/* relative: el .sr-only no escapa del scroll y ensancha la página */
 .carrusel-control{display:flex;justify-content:center;align-items:center;gap:.25rem}
 .carrusel-control button{min-width:2.75rem;min-height:2.75rem;display:grid;place-items:center;background:none;border:0;color:var(--terracota)}
 .carrusel-control .punto::before{content:'';width:.55rem;height:.55rem;border-radius:50%;border:1px solid currentColor;transition:background-color var(--t-rapido) ease}
@@ -379,6 +379,14 @@ svg.ico{width:1.5rem;height:1.5rem;flex-shrink:0;fill:none;stroke:currentColor;s
 .oscuro .titulo{color:var(--marfil)}
 .oscuro .texto{color:var(--marfil-2)}
 .oscuro .medallon-fondo{color:var(--oro-claro);opacity:.08;top:50%}
+/* foto en blanco y negro como fondo transparente; velo de .82 para que el texto dorado chico mantenga 4.5:1 aun sobre la luna */
+#cuenta{background:var(--grano),linear-gradient(rgba(42,26,18,.82),rgba(42,26,18,.82)),url(sesion3.jpg) 50% 22%/cover no-repeat,var(--noche)}
+/* anillo entre las zapatillas como fondo transparente del programa; velo claro de .86 para que el texto conserve su contraste */
+#programa{background:var(--grano),linear-gradient(rgba(247,241,230,.86),rgba(247,241,230,.86)),url(sesion6.jpg) 50% 45%/cover no-repeat,var(--papel)}
+/* foto del jardín (vestido y traje) como fondo transparente del dress code, mismo velo claro que el programa */
+#vestimenta{background:var(--grano),linear-gradient(rgba(247,241,230,.86),rgba(247,241,230,.86)),url(sesion1.jpg) 50% 40%/cover no-repeat,var(--papel)}
+/* beso detrás del periódico "Save the date" como fondo transparente de la confirmación */
+#rsvp{background:var(--grano),linear-gradient(rgba(247,241,230,.86),rgba(247,241,230,.86)),url(foto_extra_2.jpeg) 50% 45%/cover no-repeat,var(--papel)}
 .cd-fecha{display:flex;align-items:center;justify-content:center;gap:1.1rem;margin:var(--s4) 0 var(--s5)}
 .cd-dia{font-weight:400;font-size:clamp(4.5rem,20vw,6.5rem);line-height:.9;color:var(--oro-claro);font-variant-numeric:lining-nums}
 .cd-mes-anio{text-align:left;border-left:1px solid rgba(212,181,122,.6);padding-left:1.1rem}
@@ -423,7 +431,7 @@ svg.ico{width:1.5rem;height:1.5rem;flex-shrink:0;fill:none;stroke:currentColor;s
 .llegar-texto{color:var(--tinta-2);line-height:1.55}
 .llegar-texto strong{color:var(--tinta);font-weight:600}
 @media (min-width:52rem){
-  .llegar{grid-template-columns:repeat(3,1fr);text-align:center}
+  .llegar{grid-template-columns:repeat(2,1fr);max-width:40rem;text-align:center}
   .llegar-item{grid-template-columns:1fr;justify-items:center;padding:2rem 1.5rem}
 }
 .sep-llegar{display:flex;justify-content:center;color:var(--oro-filete);padding-block:var(--s6) var(--s5)}
@@ -844,26 +852,34 @@ footer .filete svg{color:var(--oro-claro)}
       <svg class="familias-sep" viewBox="-25 -25 50 50" aria-hidden="true"><use href="#tnFlor" x="-25" y="-25" width="50" height="50"/></svg>
       <p class="padrinos-titulo">Padrinos de iglesia</p>
 
-      <!-- padrinos: reemplazar los corchetes cuando lleguen los nombres; cada <div class="familia"> es una diapositiva -->
+      <!-- cada <div class="familia"> es una diapositiva del carrusel -->
       <div class="carrusel" aria-roledescription="carrusel" aria-label="Padrinos de iglesia">
         <div class="carrusel-pista" tabindex="0">
           <div class="familia" aria-roledescription="diapositiva">
-            <p class="familia-rol">[Padrinos de velación]</p>
-            <p class="familia-nombre">[Nombre del padrino]</p>
+            <p class="familia-rol">Padrinos de velación</p>
+            <p class="familia-nombre">Christian Salgado Domínguez</p>
             <span class="familia-amp" aria-hidden="true">&amp;</span>
-            <p class="familia-nombre"><span class="sr-only">y </span>[Nombre de la madrina]</p>
+            <p class="familia-nombre"><span class="sr-only">y </span>Guadalupe Muñoz Peralta</p>
           </div>
           <div class="familia" aria-roledescription="diapositiva">
-            <p class="familia-rol">[Padrinos de anillos]</p>
-            <p class="familia-nombre">[Nombre del padrino]</p>
+            <p class="familia-rol">Padrinos de anillos</p>
+            <p class="familia-nombre">César Guadarrama Salgado</p>
             <span class="familia-amp" aria-hidden="true">&amp;</span>
-            <p class="familia-nombre"><span class="sr-only">y </span>[Nombre de la madrina]</p>
+            <p class="familia-nombre"><span class="sr-only">y </span>María Yolanda Díaz Marchán</p>
           </div>
           <div class="familia" aria-roledescription="diapositiva">
-            <p class="familia-rol">[Padrinos de arras]</p>
-            <p class="familia-nombre">[Nombre del padrino]</p>
+            <p class="familia-rol">Padrinos de lazo</p>
+            <p class="familia-nombre">Jesús Ricardo Lozano López</p>
             <span class="familia-amp" aria-hidden="true">&amp;</span>
-            <p class="familia-nombre"><span class="sr-only">y </span>[Nombre de la madrina]</p>
+            <p class="familia-nombre"><span class="sr-only">y </span>Ma. Guadalupe Méndez Figueroa</p>
+          </div>
+          <div class="familia" aria-roledescription="diapositiva">
+            <p class="familia-rol">Madrina de arras</p>
+            <p class="familia-nombre">Arely Díaz Ramírez</p>
+          </div>
+          <div class="familia" aria-roledescription="diapositiva">
+            <p class="familia-rol">Madrina de cojines</p>
+            <p class="familia-nombre">Yeimi Guzmán Guadarrama</p>
           </div>
         </div>
       </div>
@@ -884,15 +900,15 @@ footer .filete svg{color:var(--oro-claro)}
 
     <div class="galeria" data-escalonar>
       <figure class="foto foto-principal rv-foto">
-        <div class="lamina"><span class="arco"><img src="foto2.jpeg" width="1200" height="1600" loading="lazy" decoding="async" alt="Lizbeth besa a Adrián en la mejilla mientras muestra su anillo de compromiso y sostiene un ramo de rosas rojas"/></span></div>
+        <div class="lamina"><span class="arco"><img src="sesion2.jpg" width="828" height="1177" loading="lazy" decoding="async" style="object-position:50% 6%" alt="Lizbeth besa a Adrián en la mejilla junto a un farol encendido, con la luna llena en un cielo rosado"/></span></div>
         <figcaption>Juntos</figcaption>
       </figure>
       <figure class="foto foto-a rv-foto">
-        <div class="lamina"><img src="foto1.jpeg" width="1200" height="1600" loading="lazy" decoding="async" alt="Adrián, con sombrero blanco, y Lizbeth sonríen juntos en una noche de fiesta"/></div>
+        <div class="lamina"><img src="foto2.jpeg" width="1200" height="1600" loading="lazy" decoding="async" alt="Lizbeth besa a Adrián en la mejilla mientras muestra su anillo de compromiso y sostiene un ramo de rosas rojas"/></div>
         <figcaption>Juntitos</figcaption>
       </figure>
       <figure class="foto foto-b rv-foto">
-        <div class="lamina"><img src="foto3.jpeg" width="1200" height="1600" loading="lazy" decoding="async" alt="Lizbeth y Adrián, mejilla con mejilla, durante una cena"/></div>
+        <div class="lamina"><img src="sesion4.jpg" width="828" height="1152" loading="lazy" decoding="async" style="object-position:30% 50%" alt="Adrián inclina a Lizbeth en un paso de baile mientras ella sostiene un periódico que dice Save the date"/></div>
         <figcaption>Los dos</figcaption>
       </figure>
     </div>
@@ -936,7 +952,7 @@ footer .filete svg{color:var(--oro-claro)}
     <div class="calendario rv">
       <p>Agregar al calendario</p>
       <div class="calendario-btns">
-        <a class="btn btn-linea" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Adri%C3%A1n%20%26%20Lizbeth&amp;dates=20261226T230000Z/20261227T060000Z&amp;location=Apipilulco%2C%20Guerrero&amp;details=Santa%20misa%205%3A00%20PM%20en%20%22Ntra.%20Sra.%20de%20Guadalupe%22.%20Recepci%C3%B3n%207%3A00%20PM%20en%20Sal%C3%B3n%20%22Vanesa%22.">
+        <a class="btn btn-linea" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Adri%C3%A1n%20%26%20Lizbeth&amp;dates=20261226T233000Z/20261227T060000Z&amp;location=Apipilulco%2C%20Guerrero&amp;details=Santa%20misa%205%3A30%20PM%20en%20%22Ntra.%20Sra.%20de%20Guadalupe%22.%20Recepci%C3%B3n%206%3A30%20PM%20en%20Sal%C3%B3n%20%22Vanesa%22.">
           <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Google<span class="sr-only"> Calendar (se abre en otra pestaña)</span>
         </a>
         <button class="btn btn-linea" type="button" id="btnIcs">
@@ -948,7 +964,7 @@ footer .filete svg{color:var(--oro-claro)}
 </section>
 
 <!-- ============ 6. PROGRAMA ============ -->
-<section class="seccion" aria-labelledby="t-programa">
+<section class="seccion" id="programa" aria-labelledby="t-programa">
   <div class="wrap">
     <div class="cabecera">
       <p class="eyebrow rv">26 de diciembre, 2026</p>
@@ -960,15 +976,15 @@ footer .filete svg{color:var(--oro-claro)}
     <ol class="programa" data-escalonar>
       <li class="evento rv">
         <span class="evento-ico" aria-hidden="true"><svg class="ico"><use href="#i-iglesia"/></svg></span>
-        <div><p class="evento-hora">5:00 PM</p><h3 class="evento-nombre">Santa misa</h3><p class="evento-desc">"Ntra. Sra. de Guadalupe"<br/>Apipilulco, Gro.</p></div>
+        <div><p class="evento-hora">5:30 PM</p><h3 class="evento-nombre">Santa misa</h3><p class="evento-desc">"Ntra. Sra. de Guadalupe"<br/>Apipilulco, Gro.</p></div>
       </li>
       <li class="evento rv">
         <span class="evento-ico" aria-hidden="true"><svg class="ico"><use href="#i-copas"/></svg></span>
-        <div><p class="evento-hora">7:00 PM</p><h3 class="evento-nombre">Recepción</h3><p class="evento-desc">Salón "Vanesa"<br/>Apipilulco, Gro.</p></div>
+        <div><p class="evento-hora">6:30 PM</p><h3 class="evento-nombre">Recepción</h3><p class="evento-desc">Salón "Vanesa"<br/>Apipilulco, Gro.</p></div>
       </li>
       <li class="evento rv">
         <span class="evento-ico" aria-hidden="true"><svg class="ico"><use href="#i-pluma"/></svg></span>
-        <div><p class="evento-hora">7:10 PM</p><h3 class="evento-nombre">Ceremonia civil</h3><p class="evento-desc">Firma del matrimonio civil</p></div>
+        <div><p class="evento-hora">7:00 PM</p><h3 class="evento-nombre">Ceremonia civil</h3><p class="evento-desc">Firma del matrimonio civil</p></div>
       </li>
       <li class="evento rv">
         <span class="evento-ico" aria-hidden="true"><svg class="ico"><use href="#i-cubiertos"/></svg></span>
@@ -998,13 +1014,13 @@ footer .filete svg{color:var(--oro-claro)}
       <p class="texto rv">Te esperamos en <strong>Apipilulco, Guerrero</strong>. Guarda la ubicación para llegar sin problema.</p>
     </div>
     <div class="mapa marco rv">
-      <iframe src="https://maps.google.com/maps?q=Apipilulco,+Teloloapan,+Guerrero,+México&output=embed&z=13" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Apipilulco, Guerrero, lugar de la boda"></iframe>
+      <iframe src="https://maps.google.com/maps?q=18.197095,-99.671220&output=embed&z=17" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa del lugar de la boda en Apipilulco, Guerrero"></iframe>
     </div>
     <div class="acciones rv">
-      <a class="btn btn-linea" href="https://maps.google.com/?q=Apipilulco,+Teloloapan,+Guerrero,+México" target="_blank" rel="noopener">
+      <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=18.197095,-99.671220" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Abrir en Google Maps
       </a>
-      <a class="btn btn-linea" href="https://maps.apple.com/?q=Apipilulco,+Guerrero,+M%C3%A9xico" target="_blank" rel="noopener">
+      <a class="btn btn-linea" href="https://maps.apple.com/?ll=18.197095,-99.671220&amp;q=Boda%20Adri%C3%A1n%20y%20Lizbeth" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Abrir en Apple Maps
       </a>
     </div>
@@ -1026,11 +1042,11 @@ footer .filete svg{color:var(--oro-claro)}
       </div>
       <div class="llegar-item rv">
         <span class="llegar-ico" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg></span>
-        <div><h3 class="llegar-titulo">Coordenadas</h3><p class="llegar-texto">Iglesia: <strong>[coordenadas de la iglesia]</strong><br/>Salón "Vanesa": <strong>[coordenadas del salón]</strong></p></div>
+        <div><h3 class="llegar-titulo">Coordenadas</h3><p class="llegar-texto">Iglesia y Salón "Vanesa":<br/><strong>18.197095, -99.671220</strong></p></div>
       </div>
     </div>
     <div class="acciones rv">
-      <a class="btn btn-linea" href="https://maps.app.goo.gl/gt5e7RYWTiuSurbUA" target="_blank" rel="noopener">
+      <a class="btn btn-linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=18.197095,-99.671220" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>Ver ruta en Google Maps
       </a>
     </div>
@@ -1038,14 +1054,14 @@ footer .filete svg{color:var(--oro-claro)}
 </section>
 
 <!-- ============ 9. DRESS CODE ============ -->
-<section class="seccion" aria-labelledby="t-dress">
+<section class="seccion" id="vestimenta" aria-labelledby="t-dress">
   <div class="wrap">
     <div class="cabecera">
       <p class="eyebrow rv">Vestimenta</p>
       <h2 class="titulo rv" id="t-dress">Dress code</h2>
       <div class="filete" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#roseta"/></svg></div>
     </div>
-    <p class="texto dress-texto rv">Lo más importante es que te sientas cómodo, pero nos encantaría vestimenta <strong>semi-formal</strong> en los colores indicados.</p>
+    <p class="texto dress-texto rv">Lo más importante es que te sientas cómodo, pero nos encantaría vestimenta <strong>semi-formal</strong>.</p>
     <div class="evitar marco rv">
       <p class="evitar-titulo">Por favor evita el terracota, blanco y beige — ¡son los colores de la novia!</p>
       <ul class="tonos" aria-label="Colores a evitar">
@@ -1094,7 +1110,7 @@ footer .filete svg{color:var(--oro-claro)}
 
     <div class="limite marco rv">
       <p class="limite-label">Confirma antes del</p>
-      <p class="limite-fecha"><span class="sr-only">1 de diciembre de 2026</span><span aria-hidden="true">1 · XII · 2026</span></p>
+      <p class="limite-fecha"><span class="sr-only">20 de diciembre de 2026</span><span aria-hidden="true">20 · XII · 2026</span></p>
     </div>
 
     <form class="respuesta marco rv" id="rsvpForm" novalidate>
@@ -1163,7 +1179,7 @@ const main=$('#contenido'),pie=document.querySelector('footer'),flotante=$('#mus
    La lista la genera actualizar_invitados.py desde LISTA_FAMILIAS.xlsx: {código:{n:nombre, p:cupo}}.
    Cada familia recibe su link con #código (también acepta ?f=código).
    Sin código se ve la invitación general; ?nombre=...&pase=... sigue funcionando para pruebas. */
-const INVITADOS=/*INVITADOS-INICIO*/{"adame-munoz-z3":{"n":"Familia Adame Muñoz","p":3},"adriana-segura-adriana-wc":{"n":"Adriana Segura y Familia","p":3},"adriana-trujillo-7c":{"n":"Adriana Trujillo","p":1},"alan-resendiaz-s5":{"n":"Alan Resendiaz","p":5},"alcazar-vega-c8":{"n":"Familia Alcázar Vega","p":7},"alejandra-reyes-ev":{"n":"Alejandra Reyes","p":2},"alejandro-carbajal-29":{"n":"Alejandro Carbajal","p":2},"alexis-hernandez-nf":{"n":"Alexis Hernández","p":2},"almazan-dominguez-98":{"n":"Familia Almazán Domínguez","p":4},"amada-corona-x4":{"n":"Familia Amada Corona","p":4},"angelica-reyes-pillado-f9":{"n":"Angélica Reyes Pillado","p":2},"antonia-ramirez-r6":{"n":"Antonia Ramírez","p":2},"armenta-aguilar-7k":{"n":"Familia Armenta Aguilar","p":4},"armenta-bahena-qe":{"n":"Familia Armenta Bahena","p":3},"armenta-martinez-xg":{"n":"Familia Armenta Martínez","p":5},"aylin-mojica-qt":{"n":"Aylin Mojica","p":2},"azucena-mendoza-rj":{"n":"Azucena Mendoza","p":2},"barrios-sotelo-2h":{"n":"Familia Barrios Sotelo","p":4},"brito-29":{"n":"Familia Brito","p":5},"carlos-bander-jq":{"n":"Carlos Bander","p":2},"carlos-popoca-n2":{"n":"Carlos Popoca","p":2},"carlos-santana-d7":{"n":"Carlos Santana y Familia","p":2},"chavez-leon-4u":{"n":"Familia Chávez León","p":3},"chito-cs":{"n":"Chito","p":1},"chuy-brito-z5":{"n":"Chuy Brito y Familia","p":3},"danna-roman-mf":{"n":"Danna Román","p":2},"dennis-miranda-yg":{"n":"Dennis Miranda","p":1},"deyanira-nunez-qu":{"n":"Deyanira Núñez","p":1},"diaz-pillado-th":{"n":"Familia Díaz Pillado","p":2},"diaz-santos-6z":{"n":"Familia Díaz Santos","p":5},"dominguez-vargas-hg":{"n":"Familia Domínguez Vargas","p":2},"eduardo-lozano-7f":{"n":"Eduardo Lozano","p":2},"emmanuel-valle-pillado-m5":{"n":"Emmanuel Valle Pillado","p":2},"enrique-prado-yb":{"n":"Enrique Prado","p":2},"erick-valdes-ez":{"n":"Erick Valdés y Familia","p":2},"erika-bernal-bs":{"n":"Erika Bernal","p":1},"erika-jiames-t6":{"n":"Erika Jiames","p":2},"esmeralda-guadarrama-hy":{"n":"Esmeralda Guadarrama","p":4},"fabiola-hernandez-3h":{"n":"Fabiola Hernández","p":1},"felipe-garcia-rn":{"n":"Felipe García","p":2},"fernando-meses-mata-ys":{"n":"Fernando Meses Mata","p":2},"flores-santana-8p":{"n":"Familia Flores Santana","p":6},"francisco-miranda-n9":{"n":"Francisco Miranda","p":1},"garcia-8q":{"n":"Familia García","p":4},"garcia-perez-8d":{"n":"Familia García Pérez","p":2},"gonzalez-arroyo-rs":{"n":"Familia González Arroyo","p":7},"guadarrama-beltran-u4":{"n":"Familia Guadarrama Beltrán","p":4},"guadarrama-diaz-dy":{"n":"Familia Guadarrama Díaz","p":2},"guadarrama-perez-x3":{"n":"Familia Guadarrama Pérez","p":3},"guerrero-5w":{"n":"Familia Guerrero","p":4},"gustavo-velazquez-4u":{"n":"Gustavo Velázquez y Familia","p":5},"guzman-guadarrama-8y":{"n":"Familia Guzmán Guadarrama","p":2},"homero-florez-p8":{"n":"Homero Florez","p":1},"huicochea-barrera-ha":{"n":"Familia Huicochea Barrera","p":2},"irving-pillado-94":{"n":"Irving Pillado y Familia","p":2},"isa-avila-p2":{"n":"Isa Ávila y Familia","p":4},"isela-pineda-ke":{"n":"Isela Pineda","p":2},"itzel-reyes-56":{"n":"Itzel Reyes y Familia","p":2},"jade-macias-wh":{"n":"Jade Macías y Familia","p":2},"jaime-crespo-as":{"n":"Jaime Crespo","p":2},"jaqueline-salgado-7x":{"n":"Jaqueline Salgado","p":1},"jessica-castellanos-jb":{"n":"Jessica Castellanos","p":2},"jesus-quiroz-2r":{"n":"Jesús Quiroz","p":2},"jonny-diaz-74":{"n":"Jonny Díaz","p":3},"jose-angel-marchan-n7":{"n":"José Ángel Marchán","p":2},"juan-reza-sp":{"n":"Juan Reza y Familia","p":4},"karen-huicochea-md":{"n":"Karen Huicochea y Familia","p":5},"karina-valle-pillado-2c":{"n":"Karina Valle Pillado","p":2},"laura-reyes-pillado-pt":{"n":"Laura Reyes Pillado","p":3},"lazaro-fructuoso-hp":{"n":"Lazaro Fructuoso","p":1},"lucero-salgado-43":{"n":"Lucero Salgado","p":1},"luis-catalan-gn":{"n":"Luis Catalán","p":2},"luisa-carreto-hd":{"n":"Luisa Carreto","p":1},"maly-quezada-an":{"n":"Maly Quezada y Familia","p":3},"manuel-hernandez-sc":{"n":"Manuel Hernández","p":2},"marcos-bahena-mp":{"n":"Marcos Bahena","p":3},"marcos-salgado-ep":{"n":"Marcos Salgado","p":1},"martinez-perez-rh":{"n":"Familia Martínez Pérez","p":4},"michel-romero-89":{"n":"Michel Romero","p":1},"miguel-bustos-yr":{"n":"Miguel Bustos","p":1},"milka-quezada-up":{"n":"Milka Quezada y Familia","p":2},"miranda-cr":{"n":"Familia Miranda","p":5},"mirely-quezada-4t":{"n":"Mirely Quezada","p":2},"mitzi-hv":{"n":"Mitzi","p":2},"monserrat-salgado-ue":{"n":"Monserrat Salgado","p":1},"munoz-salgado-tio-martin-y4":{"n":"Familia Muñoz Salgado","p":4},"naomi-vargas-5q":{"n":"Naomi Vargas","p":2},"nava-rueda-f9":{"n":"Familia Nava Rueda","p":4},"neri-gonzaga-29":{"n":"Familia Neri Gonzaga","p":4},"norma-lilia-valle-gv":{"n":"Familia Valle","p":2},"peralta-salgado-yt":{"n":"Familia Peralta Salgado","p":5},"perez-delgado-rj":{"n":"Familia Pérez Delgado","p":1},"perez-roman-85":{"n":"Familia Pérez Román","p":1},"perez-romero-49":{"n":"Familia Pérez Romero","p":6},"pillado-chavez-za":{"n":"Familia Pillado Chávez","p":2},"pillado-morales-hn":{"n":"Familia Pillado Morales","p":3},"popoca-guadarrama-3h":{"n":"Familia Popoca Guadarrama","p":3},"ramirez-galindo-mp":{"n":"Familia Ramírez Galindo","p":3},"ramirez-prima-areli-pg":{"n":"Familia Ramírez","p":4},"ramirez-prima-ines-za":{"n":"Familia Ramírez","p":5},"ramirez-tia-rosa-u8":{"n":"Familia Ramírez","p":4},"rendon-villazana-mm":{"n":"Familia Rendón Villazana","p":4},"roberto-wf":{"n":"Roberto","p":4},"roman-albarran-7u":{"n":"Familia Román Albarrán","p":2},"roman-gonzales-tj":{"n":"Familia Román Gonzales","p":3},"roman-pillado-5j":{"n":"Familia Román Pillado","p":3},"romero-santos-zy":{"n":"Familia Romero Santos","p":3},"salgado-albarran-jv":{"n":"Familia Salgado Albarrán","p":3},"salgado-leon-rk":{"n":"Familia Salgado León","p":3},"salgado-pillado-rz":{"n":"Familia Salgado Pillado","p":2},"salvador-gomez-3p":{"n":"Salvador Gómez","p":1},"sandra-garcia-6s":{"n":"Sandra García y Familia","p":3},"sandy-diaz-bw":{"n":"Sandy Díaz","p":2},"sofia-avendano-5s":{"n":"Sofía Avendaño","p":2},"tania-rifas-37":{"n":"Tania Rifas y Familia","p":3},"torrez-roman-qa":{"n":"Familia Torrez Román","p":6},"ulises-gomez-jm":{"n":"Ulises Gómez","p":2},"vanne-adan-2u":{"n":"Vanne Adán","p":2},"vargas-al-2b":{"n":"Familia Vargas Albarrán","p":2},"veronica-rebolledo-qv":{"n":"Verónica Rebolledo y Familia","p":3},"villasana-wf":{"n":"Familia Villasana","p":4},"wences-garcia-dn":{"n":"Wences García","p":1},"yambell-bustamante-m3":{"n":"Yambell Bustamante","p":2},"yessica-cruz-v6":{"n":"Yessica Cruz y Familia","p":3},"zacarias-torrez-32":{"n":"Familia Zacarías Torrez","p":4},"zaid-bahena-6c":{"n":"Zaid Bahena","p":2}}/*INVITADOS-FIN*/;
+const INVITADOS=/*INVITADOS-INICIO*/{"adame-munoz-z3":{"n":"Familia Adame Muñoz","p":4},"adriana-segura-adriana-wc":{"n":"Adriana Segura y Familia","p":3},"adriana-trujillo-7c":{"n":"Adriana Trujillo","p":1},"alan-resendiaz-s5":{"n":"Alan Resendiaz","p":5},"alcazar-vega-c8":{"n":"Familia Alcázar Vega","p":7},"alejandra-reyes-ev":{"n":"Alejandra Reyes","p":2},"alejandro-carbajal-29":{"n":"Alejandro Carbajal","p":2},"alexis-hernandez-nf":{"n":"Alexis Hernández","p":2},"amada-corona-x4":{"n":"Familia Amada Corona","p":3},"angelica-reyes-pillado-f9":{"n":"Angélica Reyes Pillado","p":2},"antonia-ramirez-r6":{"n":"Antonia Ramírez","p":2},"armenta-aguilar-7k":{"n":"Familia Armenta Aguilar","p":4},"armenta-bahena-qe":{"n":"Familia Armenta Bahena","p":3},"aylin-mojica-qt":{"n":"Aylin Mojica","p":2},"azucena-mendoza-rj":{"n":"Azucena Mendoza","p":1},"bahena-corona-mn":{"n":"Familia Bahena Corona","p":2},"barrios-sotelo-2h":{"n":"Familia Barrios Sotelo","p":4},"carlos-bander-jq":{"n":"Carlos Bander","p":2},"carlos-popoca-n2":{"n":"Carlos Popoca","p":2},"carlos-santana-d7":{"n":"Carlos Santana y Familia","p":2},"chavez-leon-4u":{"n":"Familia Chávez León","p":3},"chito-cs":{"n":"Chito","p":1},"chuy-brito-z5":{"n":"Chuy Brito y Familia","p":3},"danna-roman-mf":{"n":"Danna Román","p":2},"dennis-miranda-yg":{"n":"Dennis Miranda","p":1},"dennis-pillado-pn":{"n":"Dennis Pillado","p":2},"deyanira-nunez-qu":{"n":"Deyanira Núñez","p":1},"dominguez-vargas-hg":{"n":"Familia Domínguez Vargas","p":2},"eduardo-lozano-7f":{"n":"Eduardo Lozano","p":2},"el-pilongas-r8":{"n":"El Pilongas","p":1},"emmanuel-valle-pillado-m5":{"n":"Emmanuel Valle Pillado","p":2},"enrique-prado-yb":{"n":"Enrique Prado","p":2},"erick-valdes-ez":{"n":"Erick Valdés y Familia","p":2},"erika-bernal-bs":{"n":"Erika Bernal","p":1},"erika-jiames-t6":{"n":"Erika Jiames","p":2},"esmeralda-guadarrama-hy":{"n":"Esmeralda Guadarrama","p":4},"fabiola-hernandez-3h":{"n":"Fabiola Hernández","p":1},"felipe-garcia-rn":{"n":"Felipe García","p":2},"felipe-salgado-7c":{"n":"Felipe Salgado","p":3},"fernando-meses-mata-ys":{"n":"Fernando Meses Mata","p":2},"flores-santana-8p":{"n":"Familia Flores Santana","p":5},"francisco-miranda-n9":{"n":"Francisco Miranda","p":1},"garcia-8q":{"n":"Familia García","p":4},"garcia-perez-8d":{"n":"Familia García Pérez","p":3},"gordo-dani-ev":{"n":"Gordo Dani","p":1},"guadarrama-ac":{"n":"Familia Guadarrama","p":4},"guadarrama-beltran-u4":{"n":"Familia Guadarrama Beltrán","p":4},"guadarrama-diaz-dy":{"n":"Familia Guadarrama Díaz","p":5},"guadarrama-perez-x3":{"n":"Familia Guadarrama Pérez","p":3},"guerrero-5w":{"n":"Familia Guerrero","p":4},"gustavo-velazquez-4u":{"n":"Gustavo Velázquez y Familia","p":5},"guzman-guadarrama-8y":{"n":"Familia Guzmán Guadarrama","p":2},"guzman-guadarrama-mayra-ky":{"n":"Familia Guzmán Guadarrama","p":3},"homero-florez-p8":{"n":"Homero Florez","p":1},"isa-avila-p2":{"n":"Isa Ávila y Familia","p":2},"isela-pineda-ke":{"n":"Isela Pineda","p":2},"itzel-reyes-56":{"n":"Itzel Reyes y Familia","p":2},"jade-macias-wh":{"n":"Jade Macías y Familia","p":2},"jaqueline-salgado-7x":{"n":"Jaqueline Salgado","p":1},"jessica-castellanos-jb":{"n":"Jessica Castellanos","p":2},"jesus-quiroz-2r":{"n":"Jesús Quiroz","p":2},"jimena-salgado-bm":{"n":"Jimena Salgado","p":2},"jonny-diaz-74":{"n":"Jonny Díaz","p":2},"jose-angel-marchan-n7":{"n":"José Ángel Marchán","p":2},"juan-reza-sp":{"n":"Juan Reza y Familia","p":4},"karen-huicochea-md":{"n":"Karen Huicochea y Familia","p":5},"karina-valle-pillado-2c":{"n":"Karina Valle Pillado","p":2},"laura-reyes-pillado-pt":{"n":"Laura Reyes Pillado","p":3},"lazaro-fructuoso-hp":{"n":"Lazaro Fructuos","p":1},"leonidez-munoz-a9":{"n":"Familia Leonidez Muñoz","p":3},"lesly-miranda-c3":{"n":"Lesly Miranda","p":4},"lic-gloria-diaz-wq":{"n":"Lic. Gloria Díaz Marchán","p":4},"lucero-salgado-43":{"n":"Lucero Salgado","p":1},"luis-altamirano-24":{"n":"Luis Altamirano","p":1},"luis-catalan-gn":{"n":"Luis Catalán","p":2},"luisa-carreto-hd":{"n":"Luisa Carreto","p":1},"manuel-hernandez-sc":{"n":"Manuel Hernández","p":1},"marcos-bahena-mp":{"n":"Marcos Bahena","p":2},"marcos-salgado-ep":{"n":"Marcos Salgado","p":3},"marlen-ramirez-dp":{"n":"Marlen Ramírez","p":3},"martinez-perez-rh":{"n":"Familia Martínez Pérez","p":4},"michel-romero-89":{"n":"Michel Romero","p":1},"miguel-bustos-yr":{"n":"Miguel Bustos","p":1},"milka-quezada-up":{"n":"Milka Quezada y Familia","p":2},"miranda-cr":{"n":"Familia Miranda","p":5},"mirely-quezada-4t":{"n":"Mirely Quezada","p":2},"mitzi-hv":{"n":"Mitzi","p":2},"monserrat-salgado-ue":{"n":"Monserrat Salgado","p":1},"munoz-rosas-7d":{"n":"Familia Muñoz Rosas","p":3},"munoz-salgado-tio-martin-y4":{"n":"Familia Muñoz Salgado","p":3},"munoz-salgado-tio-vicki-ev":{"n":"Familia Muñoz Salgado","p":3},"naomi-vargas-5q":{"n":"Naomi Vargas","p":2},"neri-gonzaga-29":{"n":"Familia Neri Gonzaga","p":4},"noelia-rebolledo-t8":{"n":"Noelia Rebolledo","p":1},"norma-lilia-valle-gv":{"n":"Familia Valle","p":2},"ocampo-chavez-hm":{"n":"Familia Ocampo Chávez","p":4},"omi-4f":{"n":"Omi","p":1},"peralta-salgado-yt":{"n":"Familia Peralta Salgado","p":3},"perez-delgado-rj":{"n":"Familia Pérez Delgado","p":1},"perez-munoz-9x":{"n":"Familia Pérez Muñoz","p":3},"perez-roman-85":{"n":"Familia Pérez Román","p":1},"perez-romero-49":{"n":"Familia Pérez Romero","p":4},"pillado-chavez-za":{"n":"Familia Pillado Chávez","p":4},"pillado-morales-hn":{"n":"Familia Pillado Morales","p":2},"popoca-guadarrama-3h":{"n":"Familia Popoca Guadarrama","p":3},"ramirez-galindo-mp":{"n":"Familia Ramírez Galindo","p":3},"ramirez-prima-areli-pg":{"n":"Familia Ramírez","p":4},"ramirez-prima-ines-za":{"n":"Familia Ramírez","p":4},"ramirez-tia-rosa-u8":{"n":"Familia Ramírez","p":4},"rendon-villazana-mm":{"n":"Familia Rendón Villazana","p":4},"reyes-delgado-u8":{"n":"Familia Reyes Delgado","p":5},"roberto-wf":{"n":"Roberto","p":4},"rodriguez-2y":{"n":"Omar Rodríguez","p":2},"roman-albarran-7u":{"n":"Familia Román Albarrán","p":2},"roman-pillado-5j":{"n":"Familia Román Pillado","p":3},"roman-ramirez-q6":{"n":"Familia Román Ramírez","p":2},"romero-santos-zy":{"n":"Familia Romero Santos","p":3},"salgado-albarran-jv":{"n":"Familia Salgado Albarrán","p":3},"salgado-pillado-rz":{"n":"Familia Salgado Pillado","p":2},"salgado-vargas-c9":{"n":"Familia Salgado Vargas","p":2},"salvador-gomez-3p":{"n":"Salvador Gómez","p":1},"sandra-garcia-6s":{"n":"Sandra García y Familia","p":3},"sandy-diaz-bw":{"n":"Sandy Díaz","p":3},"sofia-avendano-5s":{"n":"Sofía Avendaño","p":2},"tania-rifas-37":{"n":"Tania Rifas y Familia","p":3},"torito-by":{"n":"Torito","p":1},"trejo-munoz-ke":{"n":"Familia Trejo Muñoz","p":3},"ulises-gomez-jm":{"n":"Ulises Gómez","p":2},"vanne-adan-2u":{"n":"Vanne Adán","p":2},"vargas-al-2b":{"n":"Familia Vargas Albarrán","p":2},"veronica-rebolledo-qv":{"n":"Verónica Rebolledo y Familia","p":3},"villasana-wf":{"n":"Familia Villasana","p":4},"wences-garcia-dn":{"n":"Wences García","p":1},"yambell-bustamante-m3":{"n":"Yambell Bustamante","p":2},"yessica-cruz-v6":{"n":"Yessica Cruz y Familia","p":2},"zacarias-torrez-32":{"n":"Familia Zacarías Torrez","p":4},"zaid-bahena-6c":{"n":"Zaid Bahena","p":2}}/*INVITADOS-FIN*/;
 const params=new URLSearchParams(location.search);
 const codigo=(location.hash.slice(1)||params.get('f')||'').trim().toLowerCase();
 const familia=Object.prototype.hasOwnProperty.call(INVITADOS,codigo)?INVITADOS[codigo]:null;
@@ -1233,7 +1249,7 @@ else{
 }
 
 /* ---------- cuenta regresiva (hora de Guerrero, UTC-6) ---------- */
-const wedding=new Date('2026-12-26T17:00:00-06:00');
+const wedding=new Date('2026-12-26T17:30:00-06:00');
 const pad=n=>String(n).padStart(2,'0');
 function ponerNum(id,v){
   const el=document.getElementById(id);
@@ -1261,9 +1277,9 @@ tick();timer=setInterval(tick,1000);
 /* ---------- archivo de calendario (.ics) ---------- */
 $('#btnIcs').addEventListener('click',()=>{
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adrian y Lizbeth//Boda//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT',
-    'UID:boda-adrian-lizbeth-20261226@invitacion','DTSTAMP:20261017T000000Z','DTSTART:20261226T230000Z','DTEND:20261227T060000Z',
+    'UID:boda-adrian-lizbeth-20261226@invitacion','DTSTAMP:20261017T000000Z','DTSTART:20261226T233000Z','DTEND:20261227T060000Z',
     'SUMMARY:Boda de Adrián & Lizbeth','LOCATION:Apipilulco\\, Guerrero',
-    'DESCRIPTION:Santa misa 5:00 PM en "Ntra. Sra. de Guadalupe". Recepción 7:00 PM en Salón "Vanesa".',
+    'DESCRIPTION:Santa misa 5:30 PM en "Ntra. Sra. de Guadalupe". Recepción 6:30 PM en Salón "Vanesa".',
     'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es la boda de Adrián & Lizbeth','END:VALARM',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
